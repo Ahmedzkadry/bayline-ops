@@ -1,4 +1,4 @@
-"""""Return checks count calendar days after delivery."""""
+"""Return checks count calendar days after delivery."""
 
 from datetime import timedelta
 
@@ -6,8 +6,6 @@ from ..models import ReturnDecision, ReturnReason
 from ..status import events_at
 from ..timeutil import local_date
 
-
-  
 
 def check_return(shipment, events, merchant, existing_returns, requested_at) -> ReturnDecision:
     delivered = [e for e in events_at(events, requested_at) if e.code == "DELIVERED"]
@@ -34,6 +32,3 @@ def check_return(shipment, events, merchant, existing_returns, requested_at) -> 
     else:
         reason = ReturnReason.ALLOWED
     return ReturnDecision(reason == ReturnReason.ALLOWED, reason, day, last)
-
-#done
-
